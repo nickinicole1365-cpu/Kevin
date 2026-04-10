@@ -1,0 +1,26 @@
+<h1>Editar Pedido</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div>
+        <label for="Product">Nombre del producto:</label>
+        <input type="text" id="Product" name="Product" value="{{ task.Product }}">
+    </div>
+    
+    <div>
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion" value="{{ task.descripcion }}">
+    </div>
+
+    <div>
+        <label for="estado">Estado:</label>
+        <select name="estado" id="estado">
+            <option value="Sin_previo" {% if task.estado == 'Sin_previo' %}selected{% endif %}>Sin previo</option>
+            <option value="Grabando" {% if task.estado == 'Grabando' %}selected{% endif %}>En grabado</option>
+            <option value="Entregar" {% if task.estado == 'Entregar' %}selected{% endif %}>Por entregar</option>
+        </select>
+    </div>
+    
+    <button type="submit">Guardar cambios</button>
+</form>
